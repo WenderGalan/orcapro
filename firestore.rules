@@ -1,0 +1,40 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function ownsData() {
+      return isAuthenticated() && (
+        (resource.data.userId != null && resource.data.userId == request.auth.uid) ||
+        (request.resource.data.userId != null && request.resource.data.userId == request.auth.uid)
+      );
+    }
+
+    match /users/{userId} {
+      allow read, write: if isAuthenticated() && userId == request.auth.uid;
+    }
+
+    match /clientes/{clienteId} {
+      allow read, write: if ownsData();
+    }
+
+    match /orcamentos/{orcamentoId} {
+      allow create: if ownsData();
+      allow read, update: if ownsData();
+      allow delete: if false;
+    }
+
+    match /agendamentos/{agendamentoId} {
+      allow create: if ownsData();
+      allow read, update: if ownsData();
+      allow delete: if false;
+    }
+
+    match /counters/{counterId} {
+      allow read: if isAuthenticated() && counterId.matches('orcamentos_' + request.auth.uid);
+      allow write: if isAuthenticated() && request.resource.data.userId == request.auth.uid && counterId.matches('orcamentos_' + request.auth.uid);
+    }
+  }
+}
