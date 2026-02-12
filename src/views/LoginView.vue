@@ -28,6 +28,15 @@ const submit = async () => {
   <div class="flex min-h-screen items-center justify-center bg-slate-50 dark:bg-slate-950 app-gradient px-4">
     <div class="w-full max-w-md rounded-3xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-8 shadow-soft">
       <div class="text-center">
+        <!-- Logo -->
+        <div class="mb-6">
+          <img
+            src="@/assets/logo.png"
+            alt="OrçaPro Logo"
+            class="h-40 w-auto mx-auto"
+          >
+        </div>
+
         <p class="text-2xl font-semibold text-slate-900 dark:text-slate-100">Acesse o OrçaPro</p>
         <p class="mt-2 text-sm text-slate-500 dark:text-slate-400">Gerencie orçamentos e agenda em um só lugar.</p>
       </div>
